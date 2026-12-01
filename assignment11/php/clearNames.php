@@ -14,7 +14,12 @@ function respond($status, $msg) {
 }
 
 $pdo = new PdoMethods();
-$result = $pdo->otherNotBinded("DELETE FROM names");
+/* Catch a failed connection too (dbOpen returns nothing, so prepare() throws) */
+try {
+	$result = $pdo->otherNotBinded("DELETE FROM names");
+} catch (Throwable $e) {
+	$result = 'error';
+}
 
 if ($result === 'error') {
 	respond('error', 'There was an error clearing the names.');

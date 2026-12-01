@@ -1,50 +1,79 @@
 <?php
 /*
+==========================================================================
 ASSIGNMENT 11 QUESTIONS AND ANSWERS
+==========================================================================
 
-1. When the user adds a name, what does JavaScript send, what does PHP read, and what must PHP send back?
-   JavaScript (names.addName in js/main.js) builds an object with one property, name, set to whatever
-   the user typed in the text box. It turns that object into a JSON string with JSON.stringify and
-   sends it to php/addName.php with fetch using the POST method and a Content-Type header of
-   application/json, so the request body looks like {"name":"Amy Adams"}. PHP reads that raw body
-   with file_get_contents('php://input') and turns it back into an array with json_decode, so the
-   value is in $data['name']. PHP rearranges it to "Adams, Amy", inserts it into the names table,
-   and must send back a JSON object with a masterstatus property ("success" or "error") and a msg
-   property holding the message to show. JavaScript reads masterstatus to decide what to do and puts
-   msg into the #msg paragraph.
+1. When the user adds a name, what does JavaScript send, what does PHP
+   read, and what must PHP send back?
+
+   names.addName() in js/main.js builds an object with one property, name,
+   set to whatever the user typed in the text box. JSON.stringify turns it
+   into a JSON string, and fetch sends it to php/addName.php using the
+   POST method with a Content-Type header of application/json, so the
+   request body looks like {"name":"Amy Adams"}. PHP reads that raw body
+   with file_get_contents('php://input') and turns it back into an array
+   with json_decode($raw, true), so the value is in $data['name']. PHP
+   then rearranges it to "Adams, Amy" and inserts it with otherBinded().
+   It must send back a JSON object with a masterstatus property ("success"
+   or "error") and a msg property holding the message to show. main.js
+   checks json.masterstatus to decide what to do and puts json.msg into
+   the #msg paragraph.
 
 2. Why should every PHP reply use the same JSON shape (success vs error)?
-   Because main.js handles every reply with the same code: it parses the JSON, checks
-   json.masterstatus, and shows json.msg. If every file (addName, clearNames, displayNames) always
-   answers with the same keys, JavaScript never has to guess what came back, and one simple if
-   statement can tell a success from an error. If one file returned a plain string or different key
-   names, JSON.parse could fail or json.msg would be undefined and the user would see nothing or
-   "undefined". A consistent shape is a contract between the front end and the back end. In my files
-   the respond() helper builds that shape every time, so it cannot drift.
 
-3. Why is $_POST empty when JavaScript sends JSON, and what do you use instead (php://input)?
-   PHP only fills $_POST when the request body is form encoded (application/x-www-form-urlencoded or
-   multipart/form-data), which is what a normal HTML form sends. Our fetch call sends a raw JSON
-   string with Content-Type application/json, and PHP does not parse JSON automatically, so $_POST
-   stays empty. Instead I read the raw request body with file_get_contents('php://input'), which is a
-   read only stream of the body exactly as it was sent, and then decode it with json_decode($raw, true)
-   to get an associative array.
+   main.js handles every reply with the same pattern: parse the JSON,
+   check json.masterstatus, and show json.msg. If addName.php,
+   clearNames.php and displayNames.php always answer with the same keys,
+   JavaScript never has to guess what came back, and one simple if
+   statement tells a success from an error. If one file returned a plain
+   string or used different key names, JSON.parse could fail or json.msg
+   would be undefined, and the user would see nothing or the word
+   "undefined". The shared shape is a contract between the front end and
+   the back end. In my files the respond() function builds that shape
+   every time, so it cannot drift.
 
-4. After a successful add or clear, why fetch the name list again instead of only changing the page in JavaScript?
-   The database is the single source of truth. Re-fetching from displayNames.php guarantees the page
-   shows exactly what is stored, in the correct alphabetical order that MySQL produced with ORDER BY,
-   including names that another user or another browser tab may have added in the meantime. If
-   JavaScript only edited the page, it would have to redo the sorting itself and could show a name
-   that never actually saved, or keep showing names that were deleted. That is why main.js calls
+3. Why is $_POST empty when JavaScript sends JSON, and what do you use
+   instead (php://input)?
+
+   PHP only fills $_POST when the request body is form encoded
+   (application/x-www-form-urlencoded or multipart/form-data), which is
+   what a normal HTML form sends. Our fetch call sends a raw JSON string
+   with a Content-Type of application/json, and PHP does not parse JSON
+   automatically, so $_POST stays empty. Instead I read the raw request
+   body with file_get_contents('php://input'), which is a read only stream
+   of the body exactly as it was sent, and then decode it with
+   json_decode($raw, true) to get an associative array.
+
+4. After a successful add or clear, why fetch the name list again instead
+   of only changing the page in JavaScript?
+
+   The database is the single source of truth. Fetching the list again
+   from displayNames.php guarantees the page shows exactly what is stored,
+   in the alphabetical order MySQL produced with ORDER BY name ASC,
+   including names another user or another browser tab may have added in
+   the meantime. If JavaScript only edited the page, it would have to redo
+   the sorting itself and could show a name that never actually saved, or
+   keep showing names that were deleted. That is why main.js calls
    names.displayNames() after both addName and clearNames.
 
 5. Why do names live in PHP and MySQL, not only in JavaScript?
-   JavaScript variables live in one browser tab and disappear when the page is refreshed or closed,
-   and every visitor has their own separate copy. Storing the names in MySQL through PHP makes them
-   persistent (they survive refreshes and server restarts) and shared (everyone who loads the page
-   sees the same list). It also keeps the data and the database credentials on the server, where the
-   user cannot see or change them, and lets PHP validate the input and use prepared statements before
-   anything is saved.
+
+   JavaScript variables live in one browser tab. They disappear when the
+   page is refreshed or closed, and every visitor has their own separate
+   copy. Storing the names in MySQL through PHP makes them persistent
+   (they survive refreshes and server restarts) and shared (everyone who
+   loads the page sees the same list). It also keeps the data and the
+   database credentials on the server, where the user cannot see or change
+   them, and lets PHP validate the input and use prepared statements
+   before anything is saved.
+
+==========================================================================
+
+This file receives the JSON sent by names.addName() in js/main.js,
+rearranges the name to "Last, First", saves it to the names table, and
+replies with the shared JSON shape. displayNames.php and clearNames.php
+use the same respond() pattern.
 */
 
 /* Everything this file sends back is JSON */
@@ -100,7 +129,12 @@ $sql = "INSERT INTO names (name) VALUES (:name)";
 $bindings = [
 	[':name', $formattedName, 'str']
 ];
-$result = $pdo->otherBinded($sql, $bindings);
+/* Catch a failed connection too (dbOpen returns nothing, so prepare() throws) */
+try {
+	$result = $pdo->otherBinded($sql, $bindings);
+} catch (Throwable $e) {
+	$result = 'error';
+}
 
 if ($result === 'error') {
 	respond('error', 'There was an error adding the name.');

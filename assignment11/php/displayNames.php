@@ -14,7 +14,12 @@ function respond($payload) {
 }
 
 $pdo = new PdoMethods();
-$records = $pdo->selectNotBinded("SELECT name FROM names ORDER BY name ASC");
+/* Catch a failed connection too (dbOpen returns nothing, so prepare() throws) */
+try {
+	$records = $pdo->selectNotBinded("SELECT name FROM names ORDER BY name ASC");
+} catch (Throwable $e) {
+	$records = 'error';
+}
 
 if ($records === 'error') {
 	respond(['masterstatus' => 'error', 'msg' => 'There was an error retrieving the names.']);
