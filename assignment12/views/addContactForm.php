@@ -1,6 +1,6 @@
 <?php
 /**
- * addContactForm.php — HTML for the Add Contact screen only
+ * addContactForm.php - HTML for the Add Contact screen only
  *
  * The router calls init() and index.php echoes the returned string.
  * This view does not talk to the database. js/addContact.js submits with Fetch

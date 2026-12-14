@@ -92,7 +92,7 @@ ASSIGNMENT 12 QUESTIONS AND ANSWERS
 
 ==========================================================================
 
-index.php — HTML page shell for every screen
+index.php - HTML page shell for every screen
 
 The browser loads this file for every page (Login, Welcome, Add Contact,
 Update/Delete Contacts, Add Admin, Update/Delete Admins).

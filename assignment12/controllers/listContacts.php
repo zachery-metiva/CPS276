@@ -1,6 +1,6 @@
 <?php
 /**
- * listContacts.php — Fetch GET controller (not an HTML page)
+ * listContacts.php - Fetch GET controller (not an HTML page)
  *
  * js/updateDeleteContacts.js asks for every contact when the Update/Delete
  * page opens and after each update or delete. This file reads the contacts

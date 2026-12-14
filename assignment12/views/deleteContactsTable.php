@@ -1,6 +1,6 @@
 <?php
 /**
- * deleteContactsTable.php — the contacts table shell used by updateDeleteContacts.php
+ * deleteContactsTable.php - the contacts table shell used by updateDeleteContacts.php
  *
  * Returns the table HTML with an empty tbody. js/updateDeleteContacts.js
  * Fetch-GETs controllers/listContacts.php and fills one row per contact:

@@ -1,6 +1,6 @@
 <?php
 /**
- * welcome.php — landing view after a successful login
+ * welcome.php - landing view after a successful login
  *
  * HTML only. No Fetch and no database on this screen.
  * The name comes from the session that loginProc.php filled in.

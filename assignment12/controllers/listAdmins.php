@@ -1,6 +1,6 @@
 <?php
 /**
- * listAdmins.php — Fetch GET controller (not an HTML page)
+ * listAdmins.php - Fetch GET controller (not an HTML page)
  *
  * js/updateDeleteAdmins.js asks for every account when the Update/Delete
  * Admins page opens and after each update or delete. The SELECT names its

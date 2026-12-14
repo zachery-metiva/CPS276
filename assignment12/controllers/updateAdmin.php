@@ -1,6 +1,6 @@
 <?php
 /**
- * updateAdmin.php — Fetch POST controller (not an HTML page)
+ * updateAdmin.php - Fetch POST controller (not an HTML page)
  *
  * js/updateDeleteAdmins.js sends one row's first_name, last_name, email,
  * status, and id. This file validates them, makes sure no OTHER account

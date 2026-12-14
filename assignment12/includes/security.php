@@ -1,6 +1,6 @@
 <?php
 /**
- * security.php — session and role checks
+ * security.php - session and role checks
  *
  * index.php starts the session, then router.php calls these functions
  * before it loads a view. loginProc.php is the only file that puts

@@ -1,6 +1,6 @@
 <?php
 /**
- * deleteAdminsTable.php — the accounts table shell used by updateDeleteAdmins.php
+ * deleteAdminsTable.php - the accounts table shell used by updateDeleteAdmins.php
  *
  * Returns the table HTML with an empty tbody. js/updateDeleteAdmins.js
  * Fetch-GETs controllers/listAdmins.php and fills one row per account:

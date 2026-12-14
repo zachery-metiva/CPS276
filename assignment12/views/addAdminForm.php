@@ -1,6 +1,6 @@
 <?php
 /**
- * addAdminForm.php — HTML for the Add Admin screen only (admins only)
+ * addAdminForm.php - HTML for the Add Admin screen only (admins only)
  *
  * The router calls init() after requireAdmin() passes.
  * js/addAdmin.js submits with Fetch to controllers/addAdmin.php, which

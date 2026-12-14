@@ -1,6 +1,6 @@
 <?php
 /**
- * loginForm.php — HTML for the Login screen only
+ * loginForm.php - HTML for the Login screen only
  *
  * The router calls init() and index.php echoes the returned string.
  * js/loginForm.js sends the email and password with Fetch to

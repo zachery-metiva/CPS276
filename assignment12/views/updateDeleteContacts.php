@@ -1,6 +1,6 @@
 <?php
 /**
- * updateDeleteContacts.php — the Update/Delete Contacts page
+ * updateDeleteContacts.php - the Update/Delete Contacts page
  *
  * Shown when the URL is index.php?page=updateDeleteContacts.
  * This page is also the contact list. The table markup comes from

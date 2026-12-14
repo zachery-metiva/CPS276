@@ -1,6 +1,6 @@
 <?php
 /**
- * addAdmin.php — Fetch POST controller (not an HTML page)
+ * addAdmin.php - Fetch POST controller (not an HTML page)
  *
  * js/addAdmin.js sends first_name, last_name, email, password, and status.
  * This file validates every field, rejects an email that is already in the

@@ -1,6 +1,6 @@
 <?php
 /**
- * deleteContact.php — Fetch POST controller (not an HTML page)
+ * deleteContact.php - Fetch POST controller (not an HTML page)
  *
  * js/updateDeleteContacts.js sends { "id": 12 } for ONE row (the Delete
  * button on that row). This file deletes that contact and returns JSON.

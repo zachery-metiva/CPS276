@@ -1,6 +1,6 @@
 <?php
 /**
- * logout.php — ends the session and returns the user to the login page
+ * logout.php - ends the session and returns the user to the login page
  *
  * The Logout link in navigation.php points here. It is a normal page load.
  */

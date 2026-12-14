@@ -1,6 +1,6 @@
 <?php
 /**
- * updateContact.php — Fetch POST controller (not an HTML page)
+ * updateContact.php - Fetch POST controller (not an HTML page)
  *
  * js/updateDeleteContacts.js sends one row's edited fields plus its id
  * (from tr.dataset.id). This file validates with the same rules as add,

@@ -1,6 +1,6 @@
 <?php
 /**
- * loginProc.php — Fetch POST controller for the login form
+ * loginProc.php - Fetch POST controller for the login form
  *
  * js/loginForm.js sends { email, password } as JSON. This file:
  *   1. checks that both fields are filled in and the email is formatted correctly

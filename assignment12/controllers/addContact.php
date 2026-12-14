@@ -1,6 +1,6 @@
 <?php
 /**
- * addContact.php — Fetch POST controller (not an HTML page)
+ * addContact.php - Fetch POST controller (not an HTML page)
  *
  * js/addContact.js sends JSON, this file validates every field, inserts the
  * contact into the contacts table, and returns JSON.

@@ -1,6 +1,6 @@
 <?php
 /**
- * deleteAdmin.php — Fetch POST controller (not an HTML page)
+ * deleteAdmin.php - Fetch POST controller (not an HTML page)
  *
  * js/updateDeleteAdmins.js sends { "id": 3 } for ONE row (the Delete
  * button on that row). This file deletes that account and returns JSON.

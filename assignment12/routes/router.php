@@ -1,6 +1,6 @@
 <?php
 /**
- * router.php — chooses which HTML view to show, after checking access
+ * router.php - chooses which HTML view to show, after checking access
  *
  * Reads ?page= from the URL. This is a page request, not Fetch.
  * Fetch skips this file and calls controllers/addContact.php (etc.) directly.

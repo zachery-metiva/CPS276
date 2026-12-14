@@ -1,6 +1,6 @@
 <?php
 /**
- * navigation.php — shared menu HTML, built from the user's role
+ * navigation.php - shared menu HTML, built from the user's role
  *
  * These hrefs are normal page loads (index.php?page=...). They are not Fetch.
  * router.php runs first, so $page is already set and the user has already

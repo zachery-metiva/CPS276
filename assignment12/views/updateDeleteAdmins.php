@@ -1,6 +1,6 @@
 <?php
 /**
- * updateDeleteAdmins.php — the Update/Delete Admins page (admins only)
+ * updateDeleteAdmins.php - the Update/Delete Admins page (admins only)
  *
  * Shown when the URL is index.php?page=updateDeleteAdmins and the user is an admin.
  * The table markup comes from deleteAdminsTable.php; js/updateDeleteAdmins.js
